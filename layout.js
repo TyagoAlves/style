@@ -2,38 +2,38 @@
   var BASE = "https://tyagoalves.github.io";
 
   var HEADER_HTML =
-    '<div class="wrap">' +
-    '  <a class="logo" href="' + BASE + '/">' +
-    '    <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">' +
+    '<div class="ta-wrap">' +
+    '  <a class="ta-logo" href="' + BASE + '/">' +
+    '    <img class="ta-avatar" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">' +
     '    <span>' +
-    '      <span class="word">Tyago<b>Alves</b></span>' +
-    '      <span class="tagline">projetos, Linux e tecnologia</span>' +
+    '      <span class="ta-word">Tyago<b>Alves</b></span>' +
+    '      <span class="ta-tagline">projetos, Linux e tecnologia</span>' +
     '    </span>' +
     '  </a>' +
-    '  <nav class="main" id="main-nav">' +
-    '    <a href="' + BASE + '/">Início</a>' +
-    '    <a href="' + BASE + '/#guias">Blog &amp; Guias</a>' +
-    '    <a href="' + BASE + '/#projetos">Projetos</a>' +
-    '    <a href="' + BASE + '/#sobre">Sobre</a>' +
-    '    <a href="' + BASE + '/#contato">Contato</a>' +
+    '  <nav class="ta-nav" id="ta-nav">' +
+    '    <a href="' + BASE + '/" data-key="inicio">Início</a>' +
+    '    <a href="' + BASE + '/#guias" data-key="guias">Blog &amp; Guias</a>' +
+    '    <a href="' + BASE + '/#projetos" data-key="projetos">Projetos</a>' +
+    '    <a href="' + BASE + '/#sobre" data-key="sobre">Sobre</a>' +
+    '    <a href="' + BASE + '/#contato" data-key="contato">Contato</a>' +
     '  </nav>' +
-    '  <div class="header-tools">' +
-    '    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">' +
-    '      <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
-    '      <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
-    '      <span id="theme-label">Escuro</span>' +
+    '  <div class="ta-tools">' +
+    '    <button type="button" class="ta-theme-btn" id="ta-theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">' +
+    '      <svg id="ta-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
+    '      <svg id="ta-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
+    '      <span class="ta-theme-label" id="ta-theme-label">Escuro</span>' +
     '    </button>' +
-    '    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">' +
+    '    <button type="button" class="ta-menu-btn" id="ta-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="ta-nav">' +
     '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
     '    </button>' +
     '  </div>' +
     '</div>';
 
   var FOOTER_HTML =
-    '<div class="wrap">' +
-    '  <div class="cols">' +
+    '<div class="ta-wrap">' +
+    '  <div class="ta-cols">' +
     '    <div>' +
-    '      <div class="brand">🐧 Tyago<b>Alves</b></div>' +
+    '      <div class="ta-brand">🐧 Tyago<b>Alves</b></div>' +
     '      <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>' +
     '    </div>' +
     '    <div>' +
@@ -58,36 +58,53 @@
     '      <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>' +
     '    </div>' +
     '  </div>' +
-    '  <div class="bottom">' +
+    '  <div class="ta-bottom">' +
     '    <span>© 2026 Tyago Alves · Projetos Open Source</span>' +
     '    <span>•</span>' +
     '    <a href="' + BASE + '/">tyagoalves.github.io</a>' +
     '  </div>' +
     '</div>';
 
+  var currentScript = document.currentScript;
+  var activeKey = currentScript ? (currentScript.getAttribute("data-active") || "") : "";
+
   function mountLayout() {
-    var header = document.getElementById("site-header");
-    if (!header) {
-      header = document.createElement("header");
-      header.className = "site";
-      header.id = "site-header";
-      document.body.insertBefore(header, document.body.firstChild);
-    }
+    if (!document.body) return;
+
+    var headerHost = document.getElementById("site-navbar") || document.getElementById("ta-header") || document.getElementById("site-header");
+    var header = document.createElement("header");
+    header.className = "ta-site";
+    header.id = "ta-header";
     header.innerHTML = HEADER_HTML;
 
-    var footer = document.querySelector("footer");
-    if (!footer) {
-      footer = document.createElement("footer");
-      document.body.appendChild(footer);
+    if (headerHost && headerHost.parentNode) {
+      headerHost.parentNode.replaceChild(header, headerHost);
+    } else {
+      document.body.insertBefore(header, document.body.firstChild);
     }
+
+    if (activeKey) {
+      var activeLink = header.querySelector('nav.ta-nav a[data-key="' + activeKey + '"]');
+      if (activeLink) activeLink.setAttribute("aria-current", "page");
+    }
+
+    var footerHost = document.getElementById("site-footer") || document.querySelector("footer");
+    var footer = document.createElement("footer");
+    footer.className = "ta-footer";
     footer.id = "contato";
     footer.innerHTML = FOOTER_HTML;
 
+    if (footerHost && footerHost.parentNode) {
+      footerHost.parentNode.replaceChild(footer, footerHost);
+    } else {
+      document.body.appendChild(footer);
+    }
+
     var root = document.documentElement;
-    var btn = document.getElementById("theme-toggle");
-    var sun = document.getElementById("theme-icon-sun");
-    var moon = document.getElementById("theme-icon-moon");
-    var label = document.getElementById("theme-label");
+    var btn = document.getElementById("ta-theme-toggle");
+    var sun = document.getElementById("ta-icon-sun");
+    var moon = document.getElementById("ta-icon-moon");
+    var label = document.getElementById("ta-theme-label");
 
     function applyUI(theme) {
       var isDark = theme === "dark";
@@ -121,8 +138,8 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    var menuToggle = document.getElementById("menu-toggle");
-    var mainNav = document.getElementById("main-nav");
+    var menuToggle = document.getElementById("ta-menu-toggle");
+    var mainNav = document.getElementById("ta-nav");
     if (menuToggle && mainNav) {
       menuToggle.addEventListener("click", function () {
         var isOpen = mainNav.classList.toggle("open");

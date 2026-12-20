@@ -1,19 +1,18 @@
-# Menu & Footer Único (`TyagoAlves/menu`)
+# Style Global (`TyagoAlves/style`)
 
-Arquivo único centralizado que renderiza o **cabeçalho (`<header class="site">`)** e o **rodapé (`<footer>`)** padrão em todas as páginas de `tyagoalves.github.io`, `projetos/*`, `wintools` e futuros repositórios.
+Repositório único centralizado para o **estilo de cabeçalho, menu e rodapé** de todas as páginas de `tyagoalves.github.io`, `projetos/*`, `wintools` e futuros repositórios.
 
 ## Como usar em qualquer página
 
+No `<head>`:
 ```html
-<header class="site" id="site-header"></header>
-...
-<footer id="contato"></footer>
-<script src="https://tyagoalves.github.io/menu/menu.js?v=1"></script>
+<link rel="stylesheet" href="https://tyagoalves.github.io/style/style.css?v=1">
 ```
 
-## O que este arquivo controla
-
-- Logo, avatar e navegação padrão (`Início`, `Blog & Guias`, `Projetos`, `Sobre`, `Contato`)
-- Botão de tema Claro/Escuro sincronizado (`tyagoalves-theme` e `wintools-theme`)
-- Menu hambúrguer responsivo (`#menu-toggle`)
-- Rodapé padrão de 4 colunas com links absolutos
+No `<body>` (onde ficam o header e o footer):
+```html
+<div id="site-navbar"></div>
+...
+<div id="site-footer"></div>
+<script src="https://tyagoalves.github.io/style/layout.js?v=1" data-active="projetos"></script>
+```
