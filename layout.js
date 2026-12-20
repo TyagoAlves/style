@@ -1,21 +1,24 @@
 (function () {
+  if (window.__TA_LAYOUT_MOUNTED__) return;
+  window.__TA_LAYOUT_MOUNTED__ = true;
+
   var BASE = "https://tyagoalves.github.io";
 
   var HEADER_HTML =
     '<div class="ta-wrap">' +
     '  <a class="ta-logo" href="' + BASE + '/">' +
-    '    <img class="ta-avatar" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">' +
+    '    <img class="ta-avatar" width="36" height="36" src="https://avatars.githubusercontent.com/u/111445741?v=4" alt="Foto de perfil de Tyago Alves">' +
     '    <span>' +
     '      <span class="ta-word">Tyago<b>Alves</b></span>' +
-    '      <span class="ta-tagline">projetos, Linux e tecnologia</span>' +
+    '      <span class="ta-tagline">Linux, código aberto e guias</span>' +
     '    </span>' +
     '  </a>' +
-    '  <nav class="ta-nav" id="ta-nav">' +
+    '  <nav class="ta-nav" id="ta-nav" aria-label="Navegação principal">' +
     '    <a href="' + BASE + '/" data-key="inicio">Início</a>' +
     '    <a href="' + BASE + '/#guias" data-key="guias">Blog &amp; Guias</a>' +
     '    <a href="' + BASE + '/#projetos" data-key="projetos">Projetos</a>' +
     '    <a href="' + BASE + '/#sobre" data-key="sobre">Sobre</a>' +
-    '    <a href="' + BASE + '/#contato" data-key="contato">Contato</a>' +
+    '    <a href="#contato" data-key="contato">Contato</a>' +
     '  </nav>' +
     '  <div class="ta-tools">' +
     '    <button type="button" class="ta-theme-btn" id="ta-theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">' +
@@ -34,25 +37,26 @@
     '  <div class="ta-cols">' +
     '    <div>' +
     '      <div class="ta-brand">🐧 Tyago<b>Alves</b></div>' +
-    '      <p>Portal pessoal, blog de tecnologia e vitrine de projetos open source — de Brasília para a comunidade Linux e dev.</p>' +
+    '      <p>Blog de tecnologia, guias de Linux e projetos open source — de Brasília para a comunidade dev.</p>' +
     '    </div>' +
     '    <div>' +
     '      <h4>Navegação</h4>' +
     '      <a href="' + BASE + '/">Início</a>' +
     '      <a href="' + BASE + '/#guias">Blog &amp; Guias</a>' +
     '      <a href="' + BASE + '/#projetos">Projetos</a>' +
-    '      <a href="' + BASE + '/#sobre">Sobre mim</a>' +
+    '      <a href="' + BASE + '/#sobre">Sobre</a>' +
     '    </div>' +
     '    <div>' +
-    '      <h4>Páginas de Projetos</h4>' +
+    '      <h4>Projetos em Destaque</h4>' +
     '      <a href="' + BASE + '/wintools/">WinTools</a>' +
     '      <a href="' + BASE + '/projetos/antigravity-no-linux/">Antigravity no Linux</a>' +
-    '      <a href="' + BASE + '/projetos/monitores-no-linux/">Monitores no Linux</a>' +
-    '      <a href="' + BASE + '/projetos/opencode-lite/">opencode-lite</a>' +
-    '      <a href="' + BASE + '/projetos/brsense/">BRSense</a>' +
+    '      <a href="' + BASE + '/projetos/monitores-no-linux/">Monitores sem EDID</a>' +
+    '      <a href="' + BASE + '/projetos/opencode-lite/">OpenCode Lite</a>' +
+    '      <a href="' + BASE + '/projetos/anonimizador-local-presidio-js/">Anonimizador Local</a>' +
+    '      <a href="' + BASE + '/#projetos">Ver todos os projetos →</a>' +
     '    </div>' +
     '    <div>' +
-    '      <h4>Contato &amp; Créditos</h4>' +
+    '      <h4>Contato</h4>' +
     '      <a href="https://github.com/TyagoAlves">GitHub (@TyagoAlves)</a>' +
     '      <a href="https://www.linkedin.com/in/tyago-alves-de-souza-26ba83180">LinkedIn</a>' +
     '      <a href="mailto:tyagoalvesds@outlook.com.br">tyagoalvesds@outlook.com.br</a>' +
@@ -60,7 +64,7 @@
     '  </div>' +
     '  <div class="ta-bottom">' +
     '    <span>© 2026 Tyago Alves · Projetos Open Source</span>' +
-    '    <span>•</span>' +
+    '    <span>·</span>' +
     '    <a href="' + BASE + '/">tyagoalves.github.io</a>' +
     '  </div>' +
     '</div>';
@@ -119,6 +123,10 @@
     }
 
     var current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    try {
+      var saved = localStorage.getItem("tyagoalves-theme") || localStorage.getItem("wintools-theme");
+      if (saved === "light" || saved === "dark") current = saved;
+    } catch (e) {}
     applyUI(current);
 
     if (btn) {
@@ -132,6 +140,12 @@
       });
     }
 
+    window.addEventListener("storage", function (ev) {
+      if ((ev.key === "tyagoalves-theme" || ev.key === "wintools-theme") && (ev.newValue === "light" || ev.newValue === "dark")) {
+        applyUI(ev.newValue);
+      }
+    });
+
     function onScroll() {
       header.classList.toggle("scrolled", window.scrollY > 12);
     }
@@ -141,15 +155,24 @@
     var menuToggle = document.getElementById("ta-menu-toggle");
     var mainNav = document.getElementById("ta-nav");
     if (menuToggle && mainNav) {
+      function closeMenu(returnFocus) {
+        if (!mainNav.classList.contains("open")) return;
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        if (returnFocus) menuToggle.focus();
+      }
       menuToggle.addEventListener("click", function () {
         var isOpen = mainNav.classList.toggle("open");
         menuToggle.setAttribute("aria-expanded", String(isOpen));
       });
       mainNav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          mainNav.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-        });
+        link.addEventListener("click", function () { closeMenu(false); });
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") closeMenu(true);
+      });
+      document.addEventListener("click", function (ev) {
+        if (!header.contains(ev.target)) closeMenu(false);
       });
     }
   }
