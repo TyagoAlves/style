@@ -15,10 +15,10 @@
     '  </a>' +
     '  <nav class="ta-nav" id="ta-nav" aria-label="Navegação principal">' +
     '    <a href="' + BASE + '/" data-key="inicio">Início</a>' +
-    '    <a href="' + BASE + '/#guias" data-key="guias">Blog &amp; Guias</a>' +
-    '    <a href="' + BASE + '/#projetos" data-key="projetos">Projetos</a>' +
-    '    <a href="' + BASE + '/#sobre" data-key="sobre">Sobre</a>' +
-    '    <a href="#contato" data-key="contato">Contato</a>' +
+    '    <a href="' + BASE + '/guias/" data-key="guias">Blog &amp; Guias</a>' +
+    '    <a href="' + BASE + '/projetos/" data-key="projetos">Projetos</a>' +
+    '    <a href="' + BASE + '/sobre/" data-key="sobre">Sobre</a>' +
+    '    <a href="' + BASE + '/contato/" data-key="contato">Contato</a>' +
     '  </nav>' +
     '  <div class="ta-tools">' +
     '    <button type="button" class="ta-theme-btn" id="ta-theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">' +
@@ -42,9 +42,10 @@
     '    <div>' +
     '      <h4>Navegação</h4>' +
     '      <a href="' + BASE + '/">Início</a>' +
-    '      <a href="' + BASE + '/#guias">Blog &amp; Guias</a>' +
-    '      <a href="' + BASE + '/#projetos">Projetos</a>' +
-    '      <a href="' + BASE + '/#sobre">Sobre</a>' +
+    '      <a href="' + BASE + '/guias/">Blog &amp; Guias</a>' +
+    '      <a href="' + BASE + '/projetos/">Projetos</a>' +
+    '      <a href="' + BASE + '/sobre/">Sobre</a>' +
+    '      <a href="' + BASE + '/contato/">Contato</a>' +
     '    </div>' +
     '    <div>' +
     '      <h4>Projetos em Destaque</h4>' +
@@ -53,7 +54,7 @@
     '      <a href="' + BASE + '/projetos/monitores-no-linux/">Monitores sem EDID</a>' +
     '      <a href="' + BASE + '/projetos/opencode-lite/">OpenCode Lite</a>' +
     '      <a href="' + BASE + '/projetos/anonimizador-local-presidio-js/">Anonimizador Local</a>' +
-    '      <a href="' + BASE + '/#projetos">Ver todos os projetos →</a>' +
+    '      <a href="' + BASE + '/projetos/">Ver todos os projetos →</a>' +
     '    </div>' +
     '    <div>' +
     '      <h4>Contato</h4>' +
@@ -71,6 +72,110 @@
 
   var currentScript = document.currentScript;
   var activeKey = currentScript ? (currentScript.getAttribute("data-active") || "") : "";
+
+  function setupLightbox() {
+    var imgs = document.querySelectorAll("figure.cover img, img.thumb, article img, main img");
+    var targets = [];
+    imgs.forEach(function (img) {
+      if (img.classList.contains("ta-avatar")) return;
+      if (img.closest(".profile-mini") || img.closest("header") || img.closest("footer")) return;
+      if (img.closest("a")) return; // não sequestrar cards que navegam ao clicar
+      targets.push(img);
+    });
+    if (!targets.length) return;
+
+    var modal = document.createElement("div");
+    modal.className = "ta-lightbox";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Visualização ampliada da imagem");
+    modal.innerHTML =
+      '<button type="button" class="ta-lightbox-close" aria-label="Fechar visualização">&times;</button>' +
+      '<div class="ta-lightbox-inner">' +
+      '  <img class="ta-lightbox-img" src="" alt="">' +
+      '  <p class="ta-lightbox-caption"></p>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    var mImg = modal.querySelector(".ta-lightbox-img");
+    var mCap = modal.querySelector(".ta-lightbox-caption");
+    var closeBtn = modal.querySelector(".ta-lightbox-close");
+    var lastTrigger = null;
+
+    function openModal(img) {
+      lastTrigger = img;
+      mImg.src = img.currentSrc || img.src;
+      mImg.alt = img.alt || "";
+      var fig = img.closest("figure");
+      var capEl = fig ? fig.querySelector("figcaption") : null;
+      var text = capEl ? capEl.textContent.replace("· Clique na imagem para ampliar", "").trim() : (img.alt || "");
+      mCap.textContent = text;
+      modal.classList.add("open");
+      document.body.classList.add("ta-lightbox-open");
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      document.body.classList.remove("ta-lightbox-open");
+      mImg.src = "";
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+    }
+
+    targets.forEach(function (img) {
+      img.classList.add("ta-zoomable");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.setAttribute("title", "Clique para ampliar a imagem");
+      var fig = img.closest("figure");
+      var cap = fig ? fig.querySelector("figcaption") : null;
+      if (cap && !cap.querySelector(".ta-zoom-hint")) {
+        var hint = document.createElement("span");
+        hint.className = "ta-zoom-hint";
+        hint.textContent = "· Clique na imagem para ampliar";
+        cap.appendChild(hint);
+      }
+      img.addEventListener("click", function () { openModal(img); });
+      img.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openModal(img);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeModal();
+    });
+  }
+
+  function setupHashDetails() {
+    function openTargetDetails() {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      var det = target.matches && target.matches("details") ? target : target.querySelector("details");
+      if (det && !det.open) det.open = true;
+    }
+    window.addEventListener("hashchange", openTargetDetails);
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href || href.length < 2) return;
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      var det = target.matches && target.matches("details") ? target : target.querySelector("details");
+      if (det && !det.open) det.open = true;
+    });
+    openTargetDetails();
+  }
 
   function mountLayout() {
     if (!document.body) return;
@@ -175,6 +280,9 @@
         if (!header.contains(ev.target)) closeMenu(false);
       });
     }
+
+    setupLightbox();
+    setupHashDetails();
   }
 
   if (document.readyState === "loading") {

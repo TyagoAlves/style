@@ -207,3 +207,82 @@ footer.ta-footer .ta-bottom a{display:inline}
   .ta-theme-btn{min-width:36px;width:36px;padding:0}
   .ta-theme-btn .ta-theme-label{display:none}
 }
+
+/* Lightbox / zoom de imagens (global) */
+.ta-zoomable{
+  cursor:zoom-in;
+  transition:filter .18s ease, transform .18s ease;
+}
+.ta-zoomable:hover{filter:brightness(1.04)}
+.ta-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(6,8,12,.9);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.ta-lightbox.open{display:flex}
+.ta-lightbox-inner{
+  position:relative;
+  max-width:min(96vw, 1440px);
+  max-height:92vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.ta-lightbox-img{
+  max-width:96vw;
+  max-height:82vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 70px rgba(0,0,0,.65);
+  background:#0f1115;
+}
+.ta-lightbox-caption{
+  margin:0;
+  color:#dce3ee;
+  font-size:14px;
+  line-height:1.45;
+  text-align:center;
+  max-width:860px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Ubuntu,sans-serif;
+}
+.ta-lightbox-close{
+  position:fixed;
+  top:16px;
+  right:18px;
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(15,17,21,.82);
+  color:#fff;
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color .15s ease, border-color .15s ease;
+}
+.ta-lightbox-close:hover{
+  background:#2568ef;
+  border-color:#3b82f6;
+}
+.ta-zoom-hint{
+  display:inline-block;
+  margin-left:6px;
+  font-size:.78em;
+  color:var(--blue, #3b82f6);
+  font-weight:600;
+}
+body.ta-lightbox-open{overflow:hidden}
